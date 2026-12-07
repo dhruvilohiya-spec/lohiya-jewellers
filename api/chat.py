@@ -25,7 +25,10 @@ def clean_reply(text):
     # drop quote marks wrapped around a whole reply, and a stray full stop after them
     if len(text) > 2 and text[0] == '"' and text.rstrip('.').endswith('"'):
         text = text.rstrip('.')[1:-1].strip()
-    return text
+        if text and text[-1] not in ".!?":
+            text += "."
+    # the chat window shows plain text, so remove markdown bold marks
+    return text.replace("**", "")
 
 
 class handler(BaseHTTPRequestHandler):
