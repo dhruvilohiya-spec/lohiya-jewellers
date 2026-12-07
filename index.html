@@ -149,6 +149,37 @@
     Chat on WhatsApp
   </a>
 
+  <!-- Chat assistant -->
+  <button id="chat-launcher" class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel">Ask us anything</button>
+  <section id="chat-panel" class="chat-panel" aria-label="Chat with Lohiya Jewellers" hidden>
+    <div class="chat-head">
+      <strong>Lohiya Jewellers</strong>
+      <button id="chat-close" class="chat-close" type="button" aria-label="Close chat">&times;</button>
+    </div>
+    <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+    <form id="chat-form" class="chat-form" autocomplete="off">
+      <input id="chat-input" type="text" maxlength="500" placeholder="Type your question" aria-label="Your question">
+      <button type="submit" id="chat-send" class="chat-send">Send</button>
+    </form>
+    <button id="chat-enquiry-open" class="chat-link" type="button">Leave an enquiry instead</button>
+    <form id="chat-enquiry" class="chat-enquiry" novalidate hidden>
+      <input id="ce-name" type="text" placeholder="Full name" maxlength="100" autocomplete="name">
+      <input id="ce-email" type="email" placeholder="Email address" maxlength="200" autocomplete="email">
+      <input id="ce-phone" type="tel" placeholder="Phone (optional)" maxlength="20" autocomplete="tel">
+      <select id="ce-gemstone" aria-label="Gemstone of interest">
+        <option value="">Gemstone of interest</option>
+        <option>Ruby</option><option>Emerald</option><option>Blue Sapphire</option><option>Diamond</option>
+        <option>Amethyst</option><option>Garnet</option><option>Citrine</option><option>Moonstone</option><option>Other</option>
+      </select>
+      <textarea id="ce-message" rows="3" maxlength="2000" placeholder="Your message"></textarea>
+      <p id="ce-error" class="chat-error" role="alert" hidden></p>
+      <div class="chat-enquiry-actions">
+        <button type="submit" id="ce-submit" class="chat-send">Send enquiry</button>
+        <button type="button" id="ce-back" class="chat-link">Back to chat</button>
+      </div>
+    </form>
+  </section>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="script.js"></script>
