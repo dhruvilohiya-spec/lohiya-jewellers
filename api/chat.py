@@ -87,7 +87,7 @@ class handler(BaseHTTPRequestHandler):
             return self._send(200, {"reply": clean_reply(text)})
         except Exception as exc:  # never show internals to visitors
             print("chat error:", repr(exc), file=sys.stderr)
-            return self._send(502, {"error": "upstream"})
+            return self._send(502, {"error": "upstream", "detail": (type(exc).__name__ + ": " + str(exc))[:300]})  # TEMP DEBUG
 
     def do_GET(self):
         return self._send(405, {"error": "use_post"})
