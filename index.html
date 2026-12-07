@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lohiya Jewellers | Loose Gemstones, Jaipur</title>
+  <meta name="description" content="Lohiya Jewellers, a family-run business in Jaipur selling loose precious and semi-precious gemstones.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <p class="eyebrow">Jaipur, Rajasthan</p>
+      <h1>Lohiya Jewellers</h1>
+      <p class="tagline">Quality loose gemstones from Jaipur.</p>
+      <a href="#contact" class="btn">Contact Us</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="about">
+      <h2>About Us</h2>
+      <div class="divider"></div>
+      <p class="lead">
+        Lohiya Jewellers is a family-run gemstone business in Jaipur. We sell loose precious and semi-precious stones.
+        You can find us at Ghee Walon Ka Rasta, Jaipur. Visit us or send a message and we will help you find the right stone.
+      </p>
+    </section>
+
+    <section class="section alt" id="stones">
+      <h2>Our Stones</h2>
+      <div class="divider"></div>
+      <div class="grid stones">
+        <article class="card">
+          <div class="gem ruby"></div>
+          <h3>Ruby</h3>
+          <p>A deep red stone with a rich, warm glow.</p>
+        </article>
+        <article class="card">
+          <div class="gem emerald"></div>
+          <h3>Emerald</h3>
+          <p>A vivid green stone loved for its colour.</p>
+        </article>
+        <article class="card">
+          <div class="gem sapphire"></div>
+          <h3>Blue Sapphire</h3>
+          <p>A deep blue stone with a calm, royal look.</p>
+        </article>
+        <article class="card">
+          <div class="gem diamond"></div>
+          <h3>Diamond</h3>
+          <p>A clear, bright stone that catches every light.</p>
+        </article>
+        <article class="card">
+          <div class="gem amethyst"></div>
+          <h3>Amethyst</h3>
+          <p>A soft purple stone in shades from lilac to violet.</p>
+        </article>
+        <article class="card">
+          <div class="gem garnet"></div>
+          <h3>Garnet</h3>
+          <p>A dark red stone with a deep, wine-like shine.</p>
+        </article>
+        <article class="card">
+          <div class="gem citrine"></div>
+          <h3>Citrine</h3>
+          <p>A sunny yellow-golden stone with a warm tone.</p>
+        </article>
+        <article class="card">
+          <div class="gem moonstone"></div>
+          <h3>Moonstone</h3>
+          <p>A pale stone with a soft, milky shimmer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <h2>Why Choose Us</h2>
+      <div class="divider"></div>
+      <div class="grid why">
+        <article class="point">
+          <h3>Genuine Stones</h3>
+          <p>We sell real stones, and we are happy to answer your questions about them.</p>
+        </article>
+        <article class="point">
+          <h3>Fair Prices</h3>
+          <p>Clear, honest pricing with no pressure to buy.</p>
+        </article>
+        <article class="point">
+          <h3>Family Trust</h3>
+          <p>A family business that values the relationship with every customer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt" id="contact">
+      <h2>Contact Us</h2>
+      <div class="divider"></div>
+      <form id="contact-form" class="form" novalidate>
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+
+        <label for="phone">Phone number <span class="optional">(optional)</span></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
+
+        <label for="gemstone">Gemstone of interest</label>
+        <select id="gemstone" name="gemstone" required>
+          <option value="">Choose a gemstone</option>
+          <option>Ruby</option>
+          <option>Emerald</option>
+          <option>Blue Sapphire</option>
+          <option>Diamond</option>
+          <option>Amethyst</option>
+          <option>Garnet</option>
+          <option>Citrine</option>
+          <option>Moonstone</option>
+          <option>Other</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn">Submit Enquiry</button>
+      </form>
+      <p id="form-thanks" class="thanks" role="status" hidden>Thank you, we will get back to you soon.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <h2>Lohiya Jewellers</h2>
+    <p id="footer-address">Ghee Walon Ka Rasta, Jaipur, Rajasthan</p>
+    <p id="footer-phone" hidden></p>
+    <p id="footer-hours" hidden></p>
+    <a class="map-link" target="_blank" rel="noopener"
+       href="https://www.google.com/maps/search/?api=1&query=Lohiya+Jewellers%2C+Ghee+Walon+Ka+Rasta%2C+Jaipur">View on Google Maps</a>
+  </footer>
+
+  <!-- Hidden until a phone number is set in script.js -->
+  <a id="whatsapp" class="whatsapp" target="_blank" rel="noopener" hidden>
+    <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.3L4 28l7-1.8c1.7.9 3.9 1.5 5 1.5 6.6 0 12-5.3 12-11.9S22.600 3 16 3zm6.100 16.600c-.3.800-1.600 1.500-2.200 1.600-.6.100-1.300.1-2.100-.1-.5-.2-1.100-.4-1.900-.8-3.300-1.400-5.400-4.800-5.600-5-.2-.2-1.300-1.700-1.300-3.200s.8-2.300 1.100-2.600c.3-.3.600-.4.800-.4h.6c.2 0 .5-.1.700.5.300.600.900 2.100 1 2.300.1.200.1.400 0 .600-.1.200-.2.400-.4.600l-.5.600c-.2.200-.4.400-.2.800.2.400 1 1.600 2.100 2.600 1.400 1.200 2.600 1.600 3 1.800.4.200.6.200.8-.1.200-.3 1-1.200 1.300-1.600.3-.4.500-.3.900-.2.400.1 2.300 1.100 2.700 1.300.4.200.6.300.7.500.1.200.1.900-.2 1.700z"/></svg>
+    Chat on WhatsApp
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
