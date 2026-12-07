@@ -71,15 +71,19 @@ class handler(BaseHTTPRequestHandler):
             from pinecone import Pinecone
 
             pc = Pinecone(api_key=api_key)
-            assistant = pc.assistant.Assistant(
-                assistant_name=os.environ.get("PINECONE_ASSISTANT_NAME", "gems")
-            )
-            try:
-                from pinecone_plugins.assistant.models.chat import Message
-                chat_messages = [Message(role=m["role"], content=m["content"]) for m in messages]
-            except ImportError:
-                chat_messages = messages
-            resp = assistant.chat(messages=chat_messages)
+            name = os.environ.get("PINECONE_ASSISTANT_NAME", "gems")
+            if hasattr(pc.assistant, "Assistant"):
+                # older SDK: assistant object, then .chat()
+                assistant = pc.assistant.Assistant(assistant_name=name)
+                try:
+                    from pinecone_plugins.assistant.models.chat import Message
+                    chat_messages = [Message(role=m["role"], content=m["content"]) for m in messages]
+                except ImportError:
+                    chat_messages = messages
+                resp = assistant.chat(messages=chat_messages)
+            else:
+                # newer SDK: chat directly on pc.assistant
+                resp = pc.assistant.chat(assistant_name=name, messages=messages)
             try:
                 text = resp["message"]["content"]
             except Exception:
