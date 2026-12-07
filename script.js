@@ -1,9 +1,9 @@
 // ---- Business details -------------------------------------------------
 // Leave a value empty ("") to keep it hidden on the page.
 const BUSINESS = {
-  whatsapp: "",   // phone with country code, digits only, e.g. "919876543210"
-  phone: "",      // shown in the footer, e.g. "+91 98765 43210"
-  hours: ""       // shown in the footer, e.g. "Mon-Sat, 10 AM to 7 PM"
+  whatsapp: "914995395559",   // phone with country code, digits only, e.g. "919876543210"
+  phone: "4567849453",      // shown in the footer, e.g. "+91 98765 43210"
+  hours: "11 AM to 7 PM, closed on Sundays"       // shown in the footer, e.g. "Mon-Sat, 10 AM to 7 PM"
 };
 
 // ---- Supabase ---------------------------------------------------------
