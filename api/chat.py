@@ -21,7 +21,11 @@ CITATION = re.compile(r"\s*\[\d+(?:\s*,\s*pp?\.\s*[\d\s,\-–]+)?\]")
 
 
 def clean_reply(text):
-    return CITATION.sub("", text or "").strip()
+    text = CITATION.sub("", text or "").strip()
+    # drop quote marks wrapped around a whole reply, and a stray full stop after them
+    if len(text) > 2 and text[0] == '"' and text.rstrip('.').endswith('"'):
+        text = text.rstrip('.')[1:-1].strip()
+    return text
 
 
 class handler(BaseHTTPRequestHandler):
@@ -91,7 +95,7 @@ class handler(BaseHTTPRequestHandler):
             return self._send(200, {"reply": clean_reply(text)})
         except Exception as exc:  # never show internals to visitors
             print("chat error:", repr(exc), file=sys.stderr)
-            return self._send(502, {"error": "upstream", "detail": (type(exc).__name__ + ": " + str(exc))[:300]})  # TEMP DEBUG
+            return self._send(502, {"error": "upstream"})
 
     def do_GET(self):
         return self._send(405, {"error": "use_post"})
